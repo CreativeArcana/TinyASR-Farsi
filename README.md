@@ -1,17 +1,22 @@
-# دیکتهٔ فارسی با TinyASR
+# TinyASR Farsi
 
-**وب** — [در Chrome باز کنید](https://creativearcana.github.io/TinyASR-Farsi/) و منتظر «آمادهٔ ضبط» بمانید. نصب لازم نیست.
+**English** · <a href="README.fa.md" lang="fa"><kbd>فارسی</kbd></a>
 
-**اندروید** — [APK را دانلود کنید](https://github.com/CreativeArcana/TinyASR-Farsi/releases/download/v1.0.0/TinyASR-Farsi-Android.apk)، فایل را باز کنید و «نصب» را بزنید. برای گوشی‌های ARM64 با اندروید ۸ به بالا.
+Transcribe Persian speech in real time. Your audio stays on your device.
 
-**تست** — «شروع ضبط» را بزنید، دسترسی میکروفون را بدهید و فارسی صحبت کنید. با «توقف ضبط» می‌توانید متن را ویرایش، کپی یا ذخیره کنید.
+- **Web** — [Open in Chrome](https://creativearcana.github.io/TinyASR-Farsi/) and wait for **آمادهٔ ضبط** (Ready). No installation required.
+- **Android** — [Download the APK](https://github.com/CreativeArcana/TinyASR-Farsi/releases/download/v1.0.0/TinyASR-Farsi-Android.apk), open it, and tap **Install**. Requires Android 8 or later on an ARM64 device.
+- **Offline desktop** — [Download the HTML file](https://github.com/CreativeArcana/TinyASR-Farsi/releases/download/v1.0.0/TinyASR-Farsi.html) and open it in Chrome.
 
-برای استفادهٔ آفلاین روی کامپیوتر، [فایل HTML](https://github.com/CreativeArcana/TinyASR-Farsi/releases/download/v1.0.0/TinyASR-Farsi.html) را دانلود و با Chrome باز کنید. صدا روی دستگاه پردازش می‌شود.
+## Try it
 
-در اندروید، «تست نمونه بدون میکروفون» را هم می‌توانید امتحان کنید.
+1. Tap **شروع ضبط** (Start recording), allow microphone access, and speak Persian.
+2. Tap **توقف ضبط** (Stop recording) to edit, copy, or save the transcript.
+
+On Android, tap **تست نمونه بدون میکروفون** to try a built-in sample without granting microphone access.
 
 <p align="center">
-  <img src="images/android.png" width="300" alt="صفحهٔ اپ اندروید TinyASR پس از تبدیل گفتار نمونه به متن فارسی">
+  <img src="images/android.png" width="300" alt="The Android app showing a Persian transcript from the built-in sample">
 </p>
 
-نسخهٔ آزمایشی بر پایهٔ [TinyASR](https://github.com/dkaraush/tinyasr) · [گزارش مشکل](https://github.com/CreativeArcana/TinyASR-Farsi/issues) · [راهنمای ساخت](BUILD.md)
+Built with [TinyASR](https://github.com/dkaraush/tinyasr) · [Report an issue](https://github.com/CreativeArcana/TinyASR-Farsi/issues) · [Build guide (Persian)](BUILD.md)
