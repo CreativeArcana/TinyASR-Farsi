@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' data:; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>دیکتهٔ فارسی | TinyASR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183735;background:#f2f6f5;font:16px/1.9 "Segoe UI",Tahoma,sans-serif}
+main{width:min(900px,93%);margin:5vh auto}
+header,section,footer,.row,button,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+.brand{font:bold 20px "Segoe UI",sans-serif;letter-spacing:-.7px;gap:8px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+.brand svg{color:#08776b;width:33px;height:33px}
+small,p,#status{font-size:15px;color:#46605f}
+small{display:flex;align-items:center;gap:6px}
+small svg{width:17px}
+h1{font-size:clamp(25px,4vw,36px);margin:30px 0 0;line-height:1.6}
+p{margin:2px 0 22px}
+article{border:1px solid #dce5e2;border-radius:20px;box-shadow:0 10px 32px #2441390a;background:#fff}
+section,footer{padding:18px 22px}
+section{border-bottom:1px solid #e6eceb}
+button{border:1px solid #d2dfdb;border-radius:11px;padding:8px 18px;font:600 16px/1.8 "Segoe UI",Tahoma,sans-serif;background:#fff;color:inherit;cursor:pointer;justify-content:center;gap:7px}
+button:disabled{opacity:.52;cursor:default}
+button:hover:enabled{background:#edf5f2}
+button:focus-visible,textarea:focus-visible{outline:2px solid #31a99e;outline-offset:1px}
+#mic{background:#086f64;color:white;border:0;min-width:158px;padding:11px 20px;font-size:17px}
+#mic:hover:enabled{background:#07574f}
+#mic.live{background:#b33441}
+#mic.live svg{display:none}
+#mic.live:before{content:"";width:13px;height:13px;background:white;border-radius:3px}
+#status{flex:1;min-width:170px;padding-inline-start:5px}
+#level{width:78px;background:#d9ebe7;border-radius:8px;overflow:hidden;height:7px}
+#bar{height:100%;background:#008372;transform-origin:right;transition:transform 60ms}
+textarea{display:block;width:100%;height:clamp(240px,38vh,570px);resize:vertical;font:20px/2 "Segoe UI",Tahoma,sans-serif;direction:rtl;border:0;color:#152f2c;padding:20px 26px;background:transparent}
+textarea::placeholder{color:#768985;font-size:18px}
+footer{border-top:1px solid #e6eceb}
+#copy{color:#06685c;background:#e6f5f0;border-color:transparent}
+#clear{color:#9e3940;border-color:transparent}
+.row{margin-top:12px;padding:0 4px;color:#526c69;font-size:14px}
+@media(max-width:600px){section,footer{padding:13px;gap:8px}button,#mic{padding:8px 12px;min-width:0;font-size:15px}#status{flex-basis:60%}textarea{padding:15px}main{margin:22px auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand" dir="ltr"><svg viewBox="0 0 30 30" stroke-width="3"><path d="M3 13v4m6-10v16m6-20v24m6-18v12m6-9v6"/></svg>TinyASR</div>
+<small><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>پردازش آفلاین روی همین دستگاه</small>
+</header>
+<h1>دیکتهٔ فارسی</h1>
+<p>«شروع ضبط» را بزنید و فارسی صحبت کنید. با توقف ضبط می‌توانید متن را ویرایش کنید.</p>
+<article>
+<section>
+<button id="mic" disabled><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></svg><span id="action">شروع ضبط</span></button>
+<button id="open" disabled><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>فایل صوتی</button>
+<input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.webm" hidden>
+<span id="status" role="status">در حال بارگذاری مدل فارسی…</span>
+<div id="level" hidden><div id="bar"></div></div>
+</section>
+<textarea id="out" lang="fa" spellcheck="false" autocomplete="off" aria-label="متن فارسی" placeholder="متن گفتار شما اینجا نمایش داده می‌شود…"></textarea>
+<footer>
+<button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>کپی متن</button>
+<button id="save" disabled>ذخیرهٔ متن</button>
+<span id="count"></span>
+<button id="clear" disabled>پاک کردن</button>
+</footer>
+</article>
+<div class="row"><span>قبل از بستن صفحه، متن را کپی یا ذخیره کنید.</span><span id="note" role="status"></span></div>
+</main>
+<!-- TinyASR by dkaraush, Apache-2.0. Upstream worker with full-context beam width set to 4. -->
+<script type="text/plain" id="engine">/*WORKER*/</script>
+<!--ASSETS-->
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const out = $('out'), model = {file:'fa.tzf',lang:'fa'};
+let worker, state='init', stream, ctx, node, source, before='', fixed=[], draft=[], timer;
+const statusText = s => $('status').textContent = s;
+function update() {
+  const count = out.value.match(/\S+/gu)?.length || 0;
+  $('count').textContent = count.toLocaleString('fa-IR')+' واژه';
+  $('copy').disabled = $('save').disabled = !count;
+  $('clear').disabled = !count || out.readOnly;
+}
+function mode(s, msg) {
+  state=s;
+  const live=s==='live';
+  $('mic').classList.toggle('live',live);
+  $('mic').disabled = !live && s!=='ready';
+  $('action').textContent = live ? 'توقف ضبط' : 'شروع ضبط';
+  $('open').disabled = s!=='ready';
+  $('level').hidden=!live;
+  out.readOnly = !['ready','error'].includes(s);
+  statusText(msg);
+  update();
+}
+function render() {
+  const bottom=out.scrollHeight-out.clientHeight-out.scrollTop<55;
+  const words=fixed.concat(draft);
+  const text=words.map((w,i)=>(i && !w.join && !w.text.startsWith('\n') && !words[i-1].text.endsWith('\n')?' ':'')+w.text).join('').trim();
+  out.value=before+(before && text?'\n':'')+text;
+  if(bottom) out.scrollTop=out.scrollHeight;
+  update();
+}
+function startText() {
+  before=out.value.trimEnd(); fixed=[]; draft=[];
+  out.scrollTop=out.scrollHeight;
+}
+function cleanup() {
+  if(node){node.port.onmessage=null;node.disconnect();node=null}
+  source?.disconnect();source=null;
+  stream?.getTracks().forEach(t=>t.stop());stream=null;
+  ctx?.close().catch(()=>{});ctx=null;
+}
+function failure(err) {
+  cleanup(); worker?.terminate();
+  console.error(err);
+  mode('error','خطای پردازش. متن را کپی کنید و صفحه را در Chrome دوباره باز کنید.');
+}
+function receive({data:m}) {
+  if(m.type==='error') return failure(m.text);
+  if(m.type==='loaded') mode('ready','آمادهٔ ضبط');
+  if(m.type==='events' && m.ev.length) {
+    for(const ev of m.ev) {
+      if(ev.type==='commit'){fixed.push(...ev.words);draft=[]}
+      if(ev.type==='replace'){fixed=ev.words;draft=[]}
+      if(ev.type==='partial')draft=ev.open.concat(ev.tail);
+    }
+    render();
+  }
+  if(m.type==='progress') statusText('در حال تبدیل فایل… '+Math.round(100*m.done).toLocaleString('fa-IR')+'٪');
+  if(m.type==='stopped'||m.type==='filedone') {
+    mode('ready', out.value.trimEnd()===before ? 'گفتاری تشخیص داده نشد.' : 'متن آمادهٔ ویرایش است.');
+  }
+}
+async function asset(id) {
+  const el=$(id);
+  const bytes=Uint8Array.fromBase64 ? Uint8Array.fromBase64(el.textContent) : Uint8Array.from(atob(el.textContent),c=>c.charCodeAt(0));
+  el.remove();
+  if(id==='wasm')return bytes.buffer;
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+async function boot() {
+  mode('init','در حال بارگذاری مدل فارسی…');
+  const url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}));
+  worker=new Worker(url);
+  worker.onerror=failure;
+  worker.onmessage=receive;
+  const [wasm,vad,para]=await Promise.all(['wasm','vad','para'].map(asset));
+  worker.postMessage({type:'init',wasm,vad,para,threads:1},[wasm,vad,para]);
+  const buf=await asset('persian');
+  worker.postMessage({type:'model',...model,buf},[buf]);
+  URL.revokeObjectURL(url);
+}
+function stop() {
+  if(state!=='live')return;
+  mode('stopping','در حال تکمیل متن…');
+  cleanup();
+  worker.postMessage({type:'stop'});
+}
+async function record() {
+  if(state==='live')return stop();
+  if(state!=='ready')return;
+  mode('asking','دسترسی به میکروفون را تأیید کنید.');
+  try {
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    ctx=new AudioContext({sampleRate:16000});
+    await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent($('recorder').textContent));
+    await ctx.resume();
+    source=ctx.createMediaStreamSource(stream);
+    node=new AudioWorkletNode(ctx,'recorder',{channelCount:1,channelCountMode:'explicit'});
+    node.port.onmessage=({data:x})=>{
+      if(state!=='live')return;
+      let energy=0;
+      for(const sample of x)energy+=sample*sample;
+      $('bar').style.transform='scaleX('+Math.min(1,Math.sqrt(energy/x.length)*9)+')';
+      worker.postMessage({type:'audio',x},[x.buffer]);
+    };
+    source.connect(node);node.connect(ctx.destination);
+    stream.getAudioTracks()[0].onended=stop;
+    startText();
+    worker.postMessage({type:'start',...model});
+    mode('live','در حال شنیدن…');
+  } catch(e) {
+    cleanup(); console.error(e);
+    const reason={
+      NotAllowedError:'در تنظیمات مرورگر و ویندوز، دسترسی به میکروفون را مجاز کنید.',
+      NotFoundError:'میکروفونی پیدا نشد. اتصال میکروفون را بررسی کنید.',
+      NotReadableError:'میکروفون در دسترس نیست. برنامه‌های ضبط دیگر را ببندید.'
+    };
+    mode('ready',reason[e.name]||'میکروفون فعال نشد. فایل را در Chrome باز کنید.');
+  }
+}
+async function transcribe(file) {
+  if(state!=='ready'||!file)return;
+  mode('file','در حال خواندن فایل…');
+  try {
+    const decoded=await new OfflineAudioContext(1,1,16000).decodeAudioData(await file.arrayBuffer());
+    const off=new OfflineAudioContext(1,decoded.length,16000);
+    const s=off.createBufferSource();s.buffer=decoded;s.connect(off.destination);s.start();
+    const x=(await off.startRendering()).getChannelData(0).slice();
+    startText();
+    worker.postMessage({type:'file',...model,x},[x.buffer]);
+  } catch(e) {
+    mode('ready','فایل خوانده نشد. یک فایل WAV یا MP3 امتحان کنید.');
+  }
+}
+$('mic').onclick=record;
+$('open').onclick=()=>$('file').click();
+$('file').onchange=e=>{transcribe(e.target.files[0]);e.target.value=''};
+window.addEventListener('pagehide',cleanup);
+out.oninput=update;
+$('copy').onclick=async()=>{
+  let copied=false;
+  try {await navigator.clipboard.writeText(out.value);copied=true}
+  catch {out.select();copied=document.execCommand('copy')}
+  $('note').textContent=copied?'متن کپی شد.':'برای کپی Ctrl+C را بزنید.';
+  clearTimeout(timer); timer=setTimeout(()=>$('note').textContent='',3000);
+};
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF',out.value],{type:'text/plain;charset=utf-8'}));
+  a.download='TinyASR-'+Date.now()+'.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+$('clear').onclick=()=>{if(confirm('تمام متن پاک شود؟')){out.value='';update()}};
+boot().catch(failure);
+</script>
+<script id="recorder" type="text/plain">
+class Recorder extends AudioWorkletProcessor {
+  constructor(){super();this.buf=new Float32Array(640);this.pos=0}
+  process(inputs){
+    const channel=inputs[0]?.[0];
+    if(channel)for(const v of channel) {
+      this.buf[this.pos++]=v;
+      if(this.pos===this.buf.length){
+        this.port.postMessage(this.buf,[this.buf.buffer]);
+        this.pos=0;this.buf=new Float32Array(640);
+      }
+    }
+    return true;
+  }
+}
+registerProcessor('recorder',Recorder);
+</script>
+</body>
+</html>

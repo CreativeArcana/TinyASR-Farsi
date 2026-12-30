@@ -1,0 +1,6 @@
+/target/
+/upstream/
+/*.apk
+/TinyASR-Farsi.html
+*.keystore
+*.jks

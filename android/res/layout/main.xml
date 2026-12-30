@@ -1,0 +1,25 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:layoutDirection="rtl" android:fillViewport="true" android:fitsSystemWindows="true">
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/icon"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="TinyASR" android:textAlignment="viewStart" android:textStyle="bold" android:textColor="#123F3B" android:textSize="21sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="فارسی  •  آفلاین" android:textSize="14sp" android:textColor="#006C61"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="دیکتهٔ فارسی" android:textSize="28sp" android:textStyle="bold" android:textColor="#143F3A"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="صحبت کنید و بعد از توقف، متن را ویرایش کنید." android:textSize="15sp" android:textColor="#426661" android:layout_marginBottom="18dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/paper" android:padding="10dp">
+        <EditText android:id="@+id/out" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="top|right" android:textDirection="rtl" android:inputType="textMultiLine|textNoSuggestions" android:minHeight="170dp" android:background="@null" android:padding="10dp" android:hint="متن گفتارتان اینجا ظاهر می‌شود…" android:textColorHint="#728682" android:textColor="#133431" android:textSize="19sp" android:lineSpacingExtra="5dp" android:importantForAutofill="no"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#ECF1F0"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button style="@style/Action" android:id="@+id/copy" android:text="کپی متن"/>
+            <Button style="@style/Action" android:id="@+id/save" android:text="ذخیره"/>
+            <Button style="@style/Action" android:id="@+id/clear" android:textColor="#A52F44" android:text="پاک کردن"/>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:minHeight="48dp" android:textSize="15sp" android:textColor="#3A615A" android:text="در حال بارگذاری مدل فارسی…" android:accessibilityLiveRegion="polite"/>
+    <ProgressBar android:id="@+id/level" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginBottom="8dp" android:visibility="gone" android:max="100"/>
+    <Button android:id="@+id/record" android:layout_width="match_parent" android:layout_height="62dp" android:text="●  شروع ضبط" android:textSize="19sp" android:textStyle="bold" android:background="@drawable/record" android:textColor="#FFFFFF" android:enabled="false"/>
+    <Button android:id="@+id/demo" style="@style/Action" android:layout_width="match_parent" android:layout_weight="0" android:enabled="false" android:text="تست نمونه بدون میکروفون"/>
+</LinearLayout>
+</ScrollView>
