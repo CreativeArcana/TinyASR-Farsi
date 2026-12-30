@@ -10,5 +10,8 @@
 
 در اندروید، «تست نمونه بدون میکروفون» را هم می‌توانید امتحان کنید.
 
-نسخهٔ آزمایشی بر پایهٔ [TinyASR](https://github.com/dkaraush/tinyasr) · [گزارش مشکل](https://github.com/CreativeArcana/TinyASR-Farsi/issues) · [راهنمای ساخت](BUILD.md)
+<p align="center">
+  <img src="images/android.png" width="300" alt="صفحهٔ اپ اندروید TinyASR پس از تبدیل گفتار نمونه به متن فارسی">
+</p>
 
+نسخهٔ آزمایشی بر پایهٔ [TinyASR](https://github.com/dkaraush/tinyasr) · [گزارش مشکل](https://github.com/CreativeArcana/TinyASR-Farsi/issues) · [راهنمای ساخت](BUILD.md)
